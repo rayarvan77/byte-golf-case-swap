@@ -1,10 +1,10 @@
 import fs from "node:fs";
 
-const input = process.env.MAKEFUN_INPUT_DIR || "/input";
-const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const [inputFile] = fs.readdirSync(input);
-const text = fs.readFileSync(`${input}/${inputFile}`, "utf8");
-const swappedText = text.replace(/[a-zA-Z]/g, (letter) =>
+const inputDirectory = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const [inputFile] = fs.readdirSync(inputDirectory);
+const inputText = fs.readFileSync(`${inputDirectory}/${inputFile}`, "utf8");
+const swappedText = inputText.replace(/[a-zA-Z]/g, (letter) =>
   letter < "a" ? letter.toLowerCase() : letter.toUpperCase(),
 );
-fs.writeFileSync(`${output}/${inputFile.replace(".in", ".out")}`, swappedText);
+fs.writeFileSync(`${outputDirectory}/${inputFile.replace(".in", ".out")}`, swappedText);
